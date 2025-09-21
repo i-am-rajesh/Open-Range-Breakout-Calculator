@@ -33,7 +33,7 @@ $("#calculateBtn").click(function () {
           'Accept': 'application/json'
       },
       success: function (data) {
-        console.log(url)
+        // console.log(url)
           if (!data || !data.data || !data.data.candles || data.data.candles.length < 1) {
               alert("Not enough data to calculate.");
               return;
@@ -69,13 +69,13 @@ $("#calculateBtn").click(function () {
           
 
           const todayOpen = candles[0][1];
-          console.log(todayOpen)
+          // console.log(todayOpen)
 
           const upperBand = todayOpen + minAvg;
           const lowerBand = todayOpen - minAvg;
 
-          console.log(upperBand)
-          console.log(lowerBand)
+          // console.log(upperBand)
+          // console.log(lowerBand)
 
           const upperTarget = todayOpen + maxAvg;
           const lowerTarget = todayOpen - maxAvg;
