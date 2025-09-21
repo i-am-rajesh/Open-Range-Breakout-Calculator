@@ -12,6 +12,18 @@ $("#calculateBtn").click(function () {
       return;
   }
 
+  // Convert to Date objects
+  const from = new Date(fromDate);
+  const to = new Date(toDate);
+
+// Check invalid range
+  if (from > to) {
+    alert("Invalid date range! 'From Date' cannot be later than 'To Date'.");
+    $("#fromDate").val(""); // reset
+    $("#toDate").val("");   // reset
+    return;
+  }
+
   const url = `https://api.upstox.com/v3/historical-candle/NSE_EQ|${instrumentKey}/days/1/${toDate}/${fromDate}`;
 
   $.ajax({
@@ -71,14 +83,34 @@ $("#calculateBtn").click(function () {
           const upperSL = upperBand - (maxAvg / 2);
           const lowerSL = lowerBand + (maxAvg / 2);
 
-          $("#output").html(`
-              <div style="color: green;"><strong>Upper Band:</strong> ${upperBand.toFixed(2)}</div>
-              <div style="color: red;"><strong>Lower Band:</strong> ${lowerBand.toFixed(2)}</div>
-              <div style="color: blue;"><strong>Upper Target:</strong> ${upperTarget.toFixed(2)}</div>
-              <div style="color: purple;"><strong>Lower Target:</strong> ${lowerTarget.toFixed(2)}</div>
-              <div style="color: orange;"><strong>Upper Stop Loss:</strong> ${upperSL.toFixed(2)}</div>
-              <div style="color: brown;"><strong>Lower Stop Loss:</strong> ${lowerSL.toFixed(2)}</div>
+          $("#Bullish").html(`
+              <h5 class="text-success mt-3">Bullish:</h5>
+              <div class="row border">
+              <div class="col-4 text-center border  border-bottom-0"><strong>Entry </strong></div>
+              <div class="col-4 text-center border  border-bottom-0"><strong>Target</strong></div>
+              <div class="col-4 text-center border  border-bottom-0"><strong>Stop Loss</strong></div>
+              </div>
+ 
+              <div class="row border">
+              <div class="col-4 text-center border border-top-0">${upperBand.toFixed(2)}</div>
+              <div class="col-4 text-center border border-top-0">${upperTarget.toFixed(2)}</div>
+              <div class="col-4 text-center border border-top-0">${upperSL.toFixed(2)}</div>
+              </div>
           `);
+          $("#Bearish").html(`
+          <h5 class="text-danger mt-3">Bearish:</h5>
+          <div class="row border">
+              <div class="col-4 text-center border border-bottom-0"><strong>Entry </strong></div>
+              <div class="col-4 text-center border border-bottom-0"><strong>Target</strong></div>
+              <div class="col-4 text-center border border-bottom-0"><strong>Stop Loss</strong></div>
+          </div>
+
+              <div class="row border">
+              <div class="col-4 text-center border border-top-0">${lowerBand.toFixed(2)}</div>
+              <div class="col-4 text-center border border-top-0">${lowerTarget.toFixed(2)}</div>
+              <div class="col-4 text-center border border-top-0">${lowerSL.toFixed(2)}</div>
+              </div>
+              `)
       },
       error: function (xhr) {
           console.error(xhr.responseText);
